@@ -52,7 +52,9 @@ function startEventTrack() {
                 return;
             const record = message;
             if (typeof record.name === "string" && isEventState(record)) {
-                events = Object.assign(Object.assign({}, events), { [record.name]: { event: record.event, time: record.time } });
+                events = Object.assign(Object.assign({}, events), { 
+                    // @ts-ignore
+                    [record.name]: { event: record.event, time: record.time } });
             }
             else {
                 const snapshot = {};

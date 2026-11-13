@@ -20,7 +20,6 @@ import EventTrack from "./features/EventTrack";
 import { BaseModSetting, BooleanModSetting, ButtonModSetting, InputModSetting } from "@interstellar/ModConfiguration";
 import Autoresponse from "./features/Autoresponse";
 import ShipTags from "./features/ShipTags";
-import PitsSpeedrun from "./features/PitsSpeedrun";
 import OnlineList from "./features/OnlineList";
 import Chat from "./features/Chat";
 import DisableGravity from "./features/DisableGravity";

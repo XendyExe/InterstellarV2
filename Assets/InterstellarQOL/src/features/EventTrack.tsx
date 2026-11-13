@@ -67,6 +67,7 @@ function startEventTrack() {
             if (typeof record.name === "string" && isEventState(record)) {
                 events = {
                     ...events,
+                    // @ts-ignore
                     [record.name]: { event: record.event, time: record.time },
                 };
             } else {
