@@ -136,10 +136,14 @@ class OnlineList {
                 this.tablistContainer.insertBefore(el, current !== null && current !== void 0 ? current : null);
         });
     }
+    shipLabel(state) {
+        return state.hex_code ? `${state.name} {${state.hex_code}}` : state.name;
+    }
     patchShipEntry(element, state) {
         const nameEl = element.querySelector(".ship-name");
-        if (nameEl.textContent !== state.name)
-            nameEl.textContent = state.name;
+        const label = this.shipLabel(state);
+        if (nameEl.textContent !== label)
+            nameEl.textContent = label;
         const sorted = Object.entries(state.players)
             .sort(([, a], [, b]) => b.rank - a.rank);
         const existingRows = new Map([...element.querySelectorAll("[data-player-id]")]
@@ -209,7 +213,7 @@ class OnlineList {
         const nameEl = document.createElement("span");
         nameEl.className = "ship-name";
         nameEl.style.cssText = "color: #ffffff; font-size: 20px;";
-        nameEl.textContent = state.name;
+        nameEl.textContent = this.shipLabel(state);
         element.appendChild(nameEl);
         const sorted = Object.entries(state.players)
             .sort(([, a], [, b]) => b.rank - a.rank);

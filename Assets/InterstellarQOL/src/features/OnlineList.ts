@@ -101,9 +101,14 @@ export default class OnlineList {
         });
     }
 
+    private shipLabel(state: ShipState): string {
+        return state.hex_code ? `${state.name} {${state.hex_code}}` : state.name;
+    }
+
     private patchShipEntry(element: HTMLDivElement, state: ShipState) {
         const nameEl = element.querySelector<HTMLSpanElement>(".ship-name")!;
-        if (nameEl.textContent !== state.name) nameEl.textContent = state.name;
+        const label = this.shipLabel(state);
+        if (nameEl.textContent !== label) nameEl.textContent = label;
 
         const sorted = Object.entries(state.players)
             .sort(([, a], [, b]) => b.rank - a.rank);
@@ -181,7 +186,7 @@ export default class OnlineList {
         const nameEl = document.createElement("span");
         nameEl.className = "ship-name";
         nameEl.style.cssText = "color: #ffffff; font-size: 20px;";
-        nameEl.textContent = state.name;
+        nameEl.textContent = this.shipLabel(state);
         element.appendChild(nameEl);
 
         const sorted = Object.entries(state.players)

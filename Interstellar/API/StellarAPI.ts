@@ -227,6 +227,9 @@ export class InterstellarPacketAPI {
 
 
 export type ShipState = {
+    hex_code: string,
+    x: number,
+    y: number,
     world_id: number,
     ent_id: number,
     name: string,
