@@ -137,7 +137,7 @@ class OnlineList {
         });
     }
     shipLabel(state) {
-        return state.hex_code ? `${state.name} {${state.hex_code}}` : state.name;
+        return `${state.name} {${state.hex_code}}`;
     }
     patchShipEntry(element, state) {
         const nameEl = element.querySelector(".ship-name");

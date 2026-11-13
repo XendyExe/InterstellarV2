@@ -102,7 +102,7 @@ export default class OnlineList {
     }
 
     private shipLabel(state: ShipState): string {
-        return state.hex_code ? `${state.name} {${state.hex_code}}` : state.name;
+        return `${state.name} {${state.hex_code}}`;
     }
 
     private patchShipEntry(element: HTMLDivElement, state: ShipState) {
