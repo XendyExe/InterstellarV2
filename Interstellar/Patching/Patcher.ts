@@ -259,10 +259,15 @@ class Patcher {
         return e.motd;
     }
 
-    socketopen(websocket: WebSocket) {
+    socketopen(clientSocket: any) {
         Interstellar.ingame = true;
-        const e = new SocketOpenEvent(websocket);
-        StellarAPI.websocket = websocket;
+        // send_raw bypasses the send() hook, so callers dispatch their own events.
+        const socket = {
+            send: (data: Uint8Array) => clientSocket.send_raw(data),
+            get transport(): string { return clientSocket.transport; }
+        };
+        const e = new SocketOpenEvent(socket);
+        StellarAPI.websocket = socket;
         e.dispatch();
     }
 

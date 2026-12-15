@@ -69,7 +69,7 @@ export class DebugDrawer {
         var $;
         let r = ($ = a.tick_quota) !== null && $ !== void 0 ? $ : TickerTime.time.tick_delta_ms;
         let n = Math.floor(a.tick_time / r * 100);
-        return `${t}: tick = ${a.tick_time}ms / ${r}ms (${n}%); cpu = ${a.cpu_load}%; relay time = ${a.relay_time}ms`
+        return `${t}: tick = ${a.tick_time}ms / ${r}ms (${n}%); cpu = ${a.cpu_load}%; upstream = ${a.upstream_time}ms`
 
     }
 
@@ -118,7 +118,7 @@ export class DebugDrawer {
 
         push("Network:")
         if (network != null) {
-            pushSub("Network Data Rate:", network.netDataRate, "bps");
+            pushSub("Network Data Rate:", network.netDataRate, "bps (" + network.transport + ")");
         }
         let u = (InputManager.next_cmd_number - WorldManager.LATEST_PREDICTED_COMMAND) * TickerTime.time.tick_delta_ms;
         pushSub("Estimated Turnaround Time:", u, "ms");
@@ -130,7 +130,7 @@ export class DebugDrawer {
         push("Server Performance:")
         if (ship != null) pushSub(this.shipTimeText("Ship", ship));
         if (world != null) pushSub(this.shipTimeText("Overworld", world));
-        if (relay != null) pushSub(`Relay: cpu=${relay.cpu_load}%`);
+        if (relay != null) pushSub(`Proxy: cpu=${relay.cpu_load}%`);
         pop();
 
         push("Performance:");

@@ -94,7 +94,7 @@ source_map = {
     initgame: ['"HARD BANNED"'],
     create_game_js: [".launch_background_workers();"],
     asset_table: ['exports.TABLE_IMAGES=', 'exports.TABLE_SOUNDS'],
-    wasmbindgen: ["function takeObject(t){"],
+    wasmbindgen: ["metallark_bg.wasm"],
     game_client: ['"GameClient"', "/huge_signs/manifest.json"],
     webgl: ["get_ctx:", "get_driver_info:"],
     client_socket: ['"ClientSocket",'],

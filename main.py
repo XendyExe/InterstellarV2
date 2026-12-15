@@ -39,7 +39,7 @@ def build_dred():
             not directory_changed_since("InterstellarInternals", lastBuildTime) and \
             not os.path.getmtime(os.path.abspath("InterstellarFoundational/modded.css")) > lastBuildTime:
         print("Do not need to build, is most updated!")
-        with open("cache/prod_build/index.game", "rb") as reader:
+        with open("cache/test_build/index.game", "rb") as reader:
             return reader.read()
     print("\n\n\n\n\n")
     with open("InterstellarFoundational/buildcount.txt", "r") as reader:
@@ -50,15 +50,15 @@ def build_dred():
     lastBuildTime = time.time()
     start_time = time.time()
     # decompiler.decompile_drednot("prod_fetch", "https://drednot.io/")
-    if os.path.isdir("cache/prod"):
-        shutil.rmtree("cache/prod")
-    shutil.copytree("cache/prod_fetch", "cache/prod")
+    if os.path.isdir("cache/test"):
+        shutil.rmtree("cache/test")
+    shutil.copytree("cache/test_fetch", "cache/test")
 
-    path = "cache/prod/"
+    path = "cache/test/"
     GAME_VERSION = f"Interstellar (Starbright) // v2.0.0.{buildCount}"
     patchall.patchall(path, GAME_VERSION)
 
-    result = compiler.compile_drednot("prod", "cache/prod/")
+    result = compiler.compile_drednot("test", "cache/test/")
     print(f"Finished build in {time.time() - start_time} seconds")
     return result
 

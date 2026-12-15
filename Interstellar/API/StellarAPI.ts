@@ -228,8 +228,6 @@ export class InterstellarPacketAPI {
 
 export type ShipState = {
     hex_code: string,
-    x: number,
-    y: number,
     world_id: number,
     ent_id: number,
     name: string,
@@ -369,7 +367,7 @@ export class InterstellarDrednotSettingsAPI {
 }
 
 class StellarAPI {
-    websocket: WebSocket | undefined;
+    websocket: { send(data: Uint8Array): void; readonly transport: string } | undefined;
     UI: InterstellarUIAPI = new InterstellarUIAPI();
     Input: InterstellarInputAPI = new InterstellarInputAPI();
     Game: InterstellarGameAPI = new InterstellarGameAPI();

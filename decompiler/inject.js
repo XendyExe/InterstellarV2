@@ -38,9 +38,11 @@ window.start_decompile = () => {
         }
     }
 
-    crawl(start, code[start]);
-    interstellar_decompile_result(JSON.stringify(code));
-    console.log("beamed");
+    setTimeout(() => {
+        crawl(start, code[start]);
+        interstellar_decompile_result(JSON.stringify(code));
+        console.log("beamed");
+    }, 2000)
 }
 
 (function() {

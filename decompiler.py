@@ -203,4 +203,4 @@ def prettify_js(js_code: str) -> str:
     return jsbeautifier.beautify(js_code, options)
 
 if __name__ == "__main__":
-    decompile_drednot("prod_fetch", "https://drednot.io/")
+    decompile_drednot("test_fetch", "https://test.drednot.io/")
